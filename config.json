@@ -1,0 +1,13 @@
+{
+  "monitored_routes": ["28", "66", "720", "20"],
+  "update_interval": 30,
+  "display_mode": "list",
+  "hardware_mapping": "adafruit-hat",
+  "brightness": 50,
+  "stop_id": null,
+  "stop_location": {
+    "lat": 34.0518694,
+    "lng": -118.2772607
+  }
+}
+
