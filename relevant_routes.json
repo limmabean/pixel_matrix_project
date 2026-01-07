@@ -14,7 +14,7 @@
         "204"
     ],
     "relevant_rail_routes": [
-        "D",
-        "B"
+        {"route_name":  "Metro D-Line", "nearest_route_stop": "Westlake / MacArthur Park Station"},
+        {"route_name": "Metro B-Line", "nearest_route_stop": "Westlake / MacArthur Park Station"}
     ]
 }
