@@ -135,14 +135,17 @@ If you don't have the LED matrix hardware available, the application will:
 
 ### Metro API
 
-The application uses the LA Metro GTFS-RT API. The code will try multiple endpoint formats:
+The application prefers the LA Metro FastAPI endpoints and falls back to GTFS-RT when needed. Key FastAPI endpoints used:
+- Vehicles: `GET /agencies/{agency_id}/vehicles`
+- Trip detail by vehicle: `GET /agencies/{agency_id}/trip-detail/vehicle/{vehicle_id}`
+- Trip detail by trip: `GET /agencies/{agency_id}/trip-detail/trip/{trip_id}`
+- Stop predictions: `GET /agencies/{agency_id}/stops/{stop_id}/predictions`
+
+For API documentation, see the Metro FastAPI docs: [api.metro.net/docs](https://api.metro.net/docs#/Real-Time%20data/get_trip_detail_by_vehicle__agency_id__trip_detail_vehicle__vehicle_id__get)
+
+Fallback GTFS-RT endpoints (if FastAPI data is unavailable):
 - `https://api.metro.net/gtfs/trip-updates` or `https://api.metro.net/gtfs-rt/trip-updates`
 - `https://api.metro.net/gtfs/vehicle-positions` or `https://api.metro.net/gtfs-rt/vehicle-positions`
-- Alternative: `https://api.goswift.ly/real-time/lametro/gtfs-rt-*` (may require API key)
-
-**Note:** The Metro API endpoints may vary. The application will automatically try different endpoint formats. An API key may or may not be required depending on the endpoint used.
-
-For more information, visit: https://api.metro.net/
 
 ### Google Maps API
 
